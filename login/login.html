@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h2>Login</h2>
+        <p class="subtitle">Welcome back please login to your account</p>
+
+        <form action="#">
+            <!-- User Name Input -->
+            <div class="input-group">
+                <input type="text" placeholder="User Name" required>
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+            <!-- Password Input -->
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class="fa-regular fa-eye-slash" id="togglePassword"></i>
+            </div>
+
+            <!-- Remember Me Checkbox -->
+            <div class="remember-me">
+                <input type="checkbox" id="remember" checked>
+                <label for="remember">Remember me</label>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn">Login</button>
+
+            <!-- Signup Link -->
+            <p class="signup-text">
+                Don't have an account? <a href="signup.html">Signup</a>
+            </p>
+        </form>
+    
+        <!-- Footer Credit -->
+        <p class="footer-text">Created by <span>Sabiha Khalid</span></p>
+    </div>
+
+</body>
+
+</html>

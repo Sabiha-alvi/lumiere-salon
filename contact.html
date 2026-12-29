@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Lumière Beauty Atelier</title>
+<meta name="description" content="Get in touch with Lumière Beauty Atelier or book your appointment.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* This page's hero splits into a light panel immediately, so keep the
+     nav backdrop solid at all times for legible contrast on both halves. */
+  .site-nav{
+    background:rgba(20,17,15,0.92);
+    backdrop-filter:blur(10px);
+  }
+
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    min-height:100vh;
+  }
+  .contact-info{
+    background:var(--charcoal-950);
+    color:var(--cream-50);
+    padding:168px 56px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-info .eyebrow{ color:var(--gold-300); }
+  .contact-info h1{ font-size:clamp(34px,4vw,48px); font-style:italic; margin:16px 0 20px; }
+  .contact-info .lede{ color:rgba(251,246,239,0.68); margin-bottom:48px; }
+
+  .info-block{ margin-bottom:34px; }
+  .info-block h4{ font-size:12.5px; letter-spacing:0.1em; color:var(--gold-300); font-family:var(--font-body); font-weight:500; margin-bottom:8px; }
+  .info-block p{ font-size:15.5px; color:rgba(251,246,239,0.82); }
+  .info-block a{ text-decoration:underline; text-decoration-color:rgba(216,188,139,0.4); text-underline-offset:4px; }
+
+  .hours-table{ width:100%; border-collapse:collapse; margin-top:6px; }
+  .hours-table td{ padding:5px 0; font-size:14.5px; color:rgba(251,246,239,0.75); border-top:1px solid var(--line-dark); }
+  .hours-table tr:first-child td{ border-top:none; }
+  .hours-table td:last-child{ text-align:right; color:var(--gold-300); }
+
+  .contact-form-side{
+    background:var(--nude-100);
+    padding:168px 56px 80px;
+    display:flex;
+    align-items:flex-start;
+  }
+  .form-card{ max-width:520px; width:100%; }
+  .form-card .eyebrow{ color:var(--gold-600); }
+  .form-card h2{ margin:14px 0 12px; }
+  .form-card .lede{ margin-bottom:40px; }
+
+  .field{ margin-bottom:30px; position:relative; }
+  .field label{
+    display:block;
+    font-size:13px;
+    letter-spacing:0.05em;
+    color:var(--ink-500);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea, .field select{
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--line-light);
+    background:transparent;
+    padding:10px 2px 12px;
+    font-family:var(--font-body);
+    font-size:16px;
+    color:var(--ink-900);
+    transition:border-color .35s var(--ease);
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    border-color:var(--gold-500);
+    outline:none;
+  }
+  .field-underline{
+    position:absolute; left:0; right:0; bottom:0;
+    height:1px; background:var(--gold-500);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .4s var(--ease);
+  }
+  .field input:focus ~ .field-underline,
+  .field textarea:focus ~ .field-underline{ transform:scaleX(1); }
+
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+  .form-note{ font-size:13px; color:var(--ink-500); margin-top:6px; }
+  .form-success{
+    display:none;
+    margin-top:20px;
+    padding:16px 18px;
+    border:1px solid var(--gold-300);
+    background:rgba(169,129,74,0.08);
+    color:var(--gold-600);
+    font-size:14.5px;
+    border-radius:4px;
+  }
+  .form-success.is-visible{ display:block; }
+
+  @media (max-width:980px){
+    .contact-wrap{ grid-template-columns:1fr; }
+    .contact-info, .contact-form-side{ padding:150px 26px 60px; }
+  }
+  @media (max-width:520px){
+    .form-row{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+  <div class="container">
+    <a href="index.html" class="brand">Lumière <span>Atelier</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-gold nav-cta">Book Appointment</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="contact-wrap">
+  <div class="contact-info">
+    <span class="eyebrow">Get in touch</span>
+    <h1>Let's find you<br>a chair</h1>
+    <p class="lede">Send a message with your preferred service and date, and we'll confirm within the day. For same-day requests, WhatsApp is fastest.</p>
+
+    <div class="info-block">
+      <h4>Studio</h4>
+      <p>12 Susan Road, Faisalabad, Punjab</p>
+    </div>
+    <div class="info-block">
+      <h4>Reach us</h4>
+      <p><a href="tel:+923001234567">+92 300 1234567</a></p>
+      <p><a href="mailto:hello@lumiereatelier.com">hello@lumiereatelier.com</a></p>
+    </div>
+    <div class="info-block">
+      <h4>Studio hours</h4>
+      <table class="hours-table">
+        <tr><td>Tuesday – Friday</td><td>11am – 8pm</td></tr>
+        <tr><td>Saturday – Sunday</td><td>10am – 9pm</td></tr>
+        <tr><td>Monday</td><td>Closed</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="contact-form-side">
+    <div class="form-card reveal is-visible">
+      <span class="eyebrow">Book an appointment</span>
+      <h2 class="section-heading">Tell us<br>a little more</h2>
+      <p class="lede">Fields marked with an asterisk are required.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+          <div class="field-underline"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <div class="field-underline"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+            <div class="field-underline"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" required placeholder="Which service are you interested in, and when?"></textarea>
+          <div class="field-underline"></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">Send Message</button>
+        <p class="form-note">We typically reply within a few hours during studio hours.</p>
+        <div class="form-success" id="formSuccess">Thank you — your message has been received. We'll be in touch shortly to confirm your appointment.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">Lumière <span>Atelier</span></a>
+        <p>A modern beauty studio for makeup, skin and hair, built around unhurried, personal service.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#services">Bridal Makeup</a></li>
+          <li><a href="index.html#services">Skin &amp; Facials</a></li>
+          <li><a href="index.html#services">Hair Styling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li>Susan Road, Faisalabad</li>
+          <li>Tue–Sun, 11am–8pm</li>
+          <li>+92 300 1234567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lumière Beauty Atelier. All rights reserved.</p>
+      <div class="socials">
+        <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2.2.27 3 .58a6 6 0 0 1 2.2 1.4 6 6 0 0 1 1.4 2.2c.3.8.5 1.8.6 3 .1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2.2-.6 3a6 6 0 0 1-1.4 2.2 6 6 0 0 1-2.2 1.4c-.8.3-1.8.5-3 .6-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2.2-.3-3-.6a6 6 0 0 1-2.2-1.4 6 6 0 0 1-1.4-2.2c-.3-.8-.5-1.8-.6-3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2.2.6-3a6 6 0 0 1 1.4-2.2A6 6 0 0 1 6.5 2.5c.8-.3 1.8-.5 3-.6C10.8 2.2 11.2 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.07-1 .05-1.6.22-2 .37a3.6 3.6 0 0 0-1.4.9 3.6 3.6 0 0 0-.9 1.4c-.15.4-.32 1-.37 2C2.5 9.5 2.5 9.9 2.5 13s0 3.5.07 4.7c.05 1 .22 1.6.37 2 .17.5.4.9.9 1.4.5.5.9.75 1.4.9.4.15 1 .32 2 .37 1.2.07 1.6.07 4.7.07s3.5 0 4.7-.07c1-.05 1.6-.22 2-.37a3.6 3.6 0 0 0 1.4-.9c.5-.5.75-.9.9-1.4.15-.4.32-1 .37-2 .07-1.2.07-1.6.07-4.7s0-3.5-.07-4.7c-.05-1-.22-1.6-.37-2a3.6 3.6 0 0 0-.9-1.4 3.6 3.6 0 0 0-1.4-.9c-.4-.15-1-.32-2-.37-1.2-.07-1.6-.07-4.7-.07Zm0 3.2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6Zm0 1.8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm6-2.3a1.36 1.36 0 1 1-2.72 0 1.36 1.36 0 0 1 2.72 0Z"/></svg></a>
+        <a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21.9v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.26-1.6 1.63-1.6H16.9V3.5c-.28-.04-1.25-.13-2.38-.13-2.36 0-3.98 1.44-3.98 4.1v2.3H7.7v3.3h2.84v8.4h2.96Z"/></svg></a>
+        <a href="https://wa.me/923001234567" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.28-.14-1.66-.82-1.9-.9-.26-.1-.45-.14-.63.14-.2.28-.72.9-.88 1.08-.16.2-.32.22-.6.08-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.4-1.68-1.57-1.96-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.18-.28.28-.46.1-.2.05-.36-.02-.5-.08-.14-.63-1.53-.87-2.1-.23-.55-.46-.48-.63-.48h-.54c-.18 0-.47.07-.72.35-.24.28-.95.93-.95 2.26 0 1.33.98 2.62 1.12 2.8.14.2 1.93 2.96 4.68 4.14.65.28 1.16.45 1.56.58.66.2 1.25.18 1.72.1.53-.08 1.66-.68 1.9-1.33.23-.66.23-1.22.16-1.33-.06-.12-.25-.19-.53-.32Z"/><path d="M12 2.2A9.8 9.8 0 0 0 2.6 15.8L2 22l6.3-1.65A9.8 9.8 0 1 0 12 2.2Zm0 1.8a8 8 0 0 1 6.9 12l-.16.27.5 3.3-3.36-.88-.27.16A8 8 0 1 1 12 4Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
